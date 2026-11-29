@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button"
 import {
     Form,
     FormControl,
-    FormDescription,
     FormField,
     FormItem,
     FormLabel,
@@ -94,13 +93,10 @@ function SendEmailForm() {
                         name="name"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>name</FormLabel>
+                                <FormLabel>Name</FormLabel>
                                 <FormControl>
-                                    <Input placeholder="name" {...field} />
+                                    <Input placeholder="Your name" {...field} />
                                 </FormControl>
-                                <FormDescription>
-                                    This is the name that show in the email.
-                                </FormDescription>
                                 <FormMessage />
                             </FormItem>
                         )}
@@ -110,13 +106,10 @@ function SendEmailForm() {
                         name="email"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>email</FormLabel>
+                                <FormLabel>Email</FormLabel>
                                 <FormControl>
-                                    <Input placeholder="example@example.com" type="email" {...field} />
+                                    <Input placeholder="Your email" type="email" {...field} />
                                 </FormControl>
-                                <FormDescription>
-                                    This is your email address.
-                                </FormDescription>
                                 <FormMessage />
                             </FormItem>
                         )}
@@ -126,13 +119,10 @@ function SendEmailForm() {
                         name="subject"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>subject</FormLabel>
+                                <FormLabel>Subject</FormLabel>
                                 <FormControl>
-                                    <Input placeholder="subject" {...field} />
+                                    <Input placeholder="Subject" {...field} />
                                 </FormControl>
-                                <FormDescription>
-                                    This is the email subject.
-                                </FormDescription>
                                 <FormMessage />
                             </FormItem>
                         )}
@@ -142,17 +132,14 @@ function SendEmailForm() {
                         name="content"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>content</FormLabel>
+                                <FormLabel>Message</FormLabel>
                                 <FormControl>
                                     <Textarea
-                                        placeholder=""
+                                        placeholder="Message"
                                         className="resize-none"
                                         {...field}
                                     />
                                 </FormControl>
-                                <FormDescription>
-                                    This is the email content.
-                                </FormDescription>
                                 <FormMessage />
                             </FormItem>
                         )}

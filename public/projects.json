@@ -44,18 +44,15 @@
   },
   {
     "category": "full-stack",
-    "name": "Supervision Assessment Tool",
-    "description": "Created a digital testing interface for HIJ supervisors, replacing manual paper-based testing with automated scoring.",
-    "stack": ["Node.js", "React", "Vite"],
-    "link": "https://supervision-test.onrender.com",
+    "name": "Online Examination Platform with Admin Dashboard",
+    "description": "Full-stack online exam platform with an Arabic (RTL) interface. Candidates take timed multiple-choice exams; papers are issued and graded server-side. Admins configure exams, manage a 1,400+ question bank with Excel/ZIP import and export, and manage users.",
+    "stack": ["React", "TypeScript", "Node.js", "Express", "Prisma", "PostgreSQL"],
+    "link": "https://supervision-test-client.vercel.app",
     "github": "",
     "images": [
-      "/imgs/full-stack/supervision/login_v2.png",
-      "/imgs/full-stack/supervision/question_1_unanswered.png",
-      "/imgs/full-stack/supervision/question_1_answered.png",
-      "/imgs/full-stack/supervision/question_15_answered.png",
-      "/imgs/full-stack/supervision/exam_confirmation_v2.png",
-      "/imgs/full-stack/supervision/exam_result_v2.png"
+      "/imgs/full-stack/supervision/dashboard.jpg",
+      "/imgs/full-stack/supervision/exam.jpg",
+      "/imgs/full-stack/supervision/results.jpg"
     ],
     "visibility": true
   },
