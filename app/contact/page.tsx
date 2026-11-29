@@ -52,7 +52,7 @@ export default function Contact() {
               </div>
               <div>
                 <p className="text-[10px] md:text-sm font-bold uppercase tracking-widest text-primary mb-1">Email Me</p>
-                <p className="text-lg md:text-xl font-medium break-all">mashalex2000@gmail.com</p>
+                <p className="text-lg md:text-xl font-medium break-all">mostafasaleh11200@gmail.com</p>
               </div>
             </div>
 

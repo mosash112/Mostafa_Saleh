@@ -29,8 +29,8 @@ export default function Home() {
         <p className="mb-4 font-bold animate-fade-up text-primary uppercase tracking-widest text-sm">Want to hire me?</p>
         <div className="flex flex-col sm:flex-row gap-4 animate-fade-up">
           <a
-            href="/Mostafa Ahmed Saleh - feb2026.pdf"
-            download="Mostafa Ahmed Saleh - feb2026.pdf"
+            href="/Mostafa_Saleh_CV.pdf"
+            download="Mostafa_Saleh_CV.pdf"
             className="w-full sm:w-auto"
           >
             <Button

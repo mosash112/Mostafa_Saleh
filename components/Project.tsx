@@ -73,7 +73,7 @@ export function Project({
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
         <DialogContent className="max-w-7xl w-full bg-trans border-none shadow-none flex justify-center items-center p-0 [&>button]:hidden">
           <div className="relative w-full">
-            <DialogClose className="absolute -top-10 right-2 lg:-right-12 z-50 rounded-full bg-background/90 text-foreground hover:bg-background border-2 border-border p-2 transition-all shadow-md cursor-pointer">
+            <DialogClose className="absolute top-2 right-2 z-50 rounded-full bg-background/90 text-foreground hover:bg-background border-2 border-border p-2 transition-all shadow-md cursor-pointer">
               <X className="w-6 h-6" />
             </DialogClose>
             <Carousel
@@ -94,8 +94,8 @@ export function Project({
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <CarouselPrevious className="bg-background text-foreground border-none left-0 lg:-left-12" />
-              <CarouselNext className="bg-background text-foreground border-none right-0 lg:-right-12" />
+              <CarouselPrevious className="bg-background text-foreground border-none left-2" />
+              <CarouselNext className="bg-background text-foreground border-none right-2" />
             </Carousel>
           </div>
         </DialogContent>
@@ -138,7 +138,7 @@ export function Project({
                     <Image
                       src={images[index]}
                       alt="project images"
-                      className="rounded-lg cursor-pointer hover:opacity-80 transition-opacity w-full h-auto max-h-[280px] object-contain"
+                      className="rounded-lg cursor-pointer hover:opacity-80 transition-opacity w-full h-[280px] object-contain bg-muted/40"
                       onClick={() => {
                         setLightboxIndex(index);
                         setLightboxOpen(true);
