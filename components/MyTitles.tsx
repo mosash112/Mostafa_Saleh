@@ -8,7 +8,7 @@ import {
 import * as React from "react"
 import Autoplay from "embla-carousel-autoplay"
 
-const titles = ["Full Stack Developer", "Software Engineer", "Flutter Android Developer", "Desktop Developer"];
+const titles = ["Full Stack Developer", "Software Engineer", "Flutter Android Developer"];
 
 function TitleRotator() {
     const plugin = React.useRef(
