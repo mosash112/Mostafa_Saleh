@@ -82,14 +82,12 @@ export function Navbar() {
                     </Link>
                   </NavigationMenuLink>
                 </li>
-                <li className="col-span-1 flex flex-col gap-3">
-                  <ListItem
-                    href="/work/flutter"
-                    title="Flutter"
-                    description="Mobile applications built using the Flutter framework."
-                    className="h-full"
-                  />
-                </li>
+                <ListItem
+                  href="/work/flutter"
+                  title="Flutter"
+                  description="Mobile applications built using the Flutter framework."
+                  className="h-full"
+                />
               </ul>
             </NavigationMenuContent>
           </NavigationMenuItem>
