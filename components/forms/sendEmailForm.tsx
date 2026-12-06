@@ -27,7 +27,7 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog"
 import { useRef, useState } from "react"
-import { Loader2 } from "lucide-react"
+import { Loader2, Send } from "lucide-react"
 
 
 export type FormDataType = {
@@ -85,17 +85,17 @@ function SendEmailForm() {
 
 
     return (
-        <div className="px-5">
+        <div>
             <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                     <FormField
                         control={form.control}
                         name="name"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Name</FormLabel>
+                                <FormLabel className="font-mono text-xs uppercase tracking-widest text-foreground/70">Name</FormLabel>
                                 <FormControl>
-                                    <Input placeholder="Your name" {...field} />
+                                    <Input placeholder="Your name" className="h-11 rounded-xl bg-card/50 border-border/60 focus-visible:ring-primary" {...field} />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
@@ -106,9 +106,9 @@ function SendEmailForm() {
                         name="email"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Email</FormLabel>
+                                <FormLabel className="font-mono text-xs uppercase tracking-widest text-foreground/70">Email</FormLabel>
                                 <FormControl>
-                                    <Input placeholder="Your email" type="email" {...field} />
+                                    <Input placeholder="Your email" type="email" className="h-11 rounded-xl bg-card/50 border-border/60 focus-visible:ring-primary" {...field} />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
@@ -119,9 +119,9 @@ function SendEmailForm() {
                         name="subject"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Subject</FormLabel>
+                                <FormLabel className="font-mono text-xs uppercase tracking-widest text-foreground/70">Subject</FormLabel>
                                 <FormControl>
-                                    <Input placeholder="Subject" {...field} />
+                                    <Input placeholder="Subject" className="h-11 rounded-xl bg-card/50 border-border/60 focus-visible:ring-primary" {...field} />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
@@ -132,21 +132,32 @@ function SendEmailForm() {
                         name="content"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Message</FormLabel>
+                                <FormLabel className="font-mono text-xs uppercase tracking-widest text-foreground/70">Message</FormLabel>
                                 <FormControl>
                                     <Textarea
                                         placeholder="Message"
-                                        className="resize-none"
+                                        className="resize-none min-h-[140px] rounded-xl bg-card/50 border-border/60 focus-visible:ring-primary"
                                         {...field}
                                     />
                                 </FormControl>
+                                <p className="text-right font-mono text-[11px] text-foreground/50">
+                                    {field.value.length} / 200
+                                </p>
                                 <FormMessage />
                             </FormItem>
                         )}
                     />
-                    <Button type="submit" disabled={isSending}>
-                        {isSending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                        {isSending ? "Sending..." : "Submit"}
+                    <Button
+                        type="submit"
+                        disabled={isSending}
+                        className="w-full sm:w-auto h-12 px-8 rounded-full text-base font-bold hover:scale-105 transition-transform"
+                    >
+                        {isSending ? (
+                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        ) : (
+                            <Send className="mr-2 h-4 w-4" />
+                        )}
+                        {isSending ? "Sending..." : "Send message"}
                     </Button>
 
                     <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
