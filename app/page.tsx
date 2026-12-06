@@ -6,12 +6,18 @@ import {
   faLinkedinIn,
 } from "@fortawesome/free-brands-svg-icons";
 import Link from "next/link";
-import Image from "next/image";
+import { SystemFlow } from "@/components/SystemFlow";
+import { AboutSection } from "@/components/AboutSection";
 
 export default function Home() {
   return (
-    <div className="w-full p-6 lg:px-12 flex flex-col lg:flex-row items-center justify-center gap-10 max-w-full overflow-hidden min-h-[calc(100dvh-80px)]">
-      <div className="flex flex-col flex-1 justify-center items-center lg:items-start text-center lg:text-left my-5 max-w-2xl w-full">
+    <div className="w-full flex flex-col gap-24 pb-24 overflow-hidden">
+      <section className="relative px-6 lg:px-12 pt-10 lg:pt-16">
+        <div className="grid-bg absolute inset-0 pointer-events-none" aria-hidden />
+        <div className="relative max-w-5xl mx-auto flex flex-col items-center lg:items-start text-center lg:text-left">
+          <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-foreground/70 border border-border/60 bg-card/50 rounded-full px-3 py-1 mb-6 animate-fade-down">
+            <span className="status-led" aria-hidden /> available for new roles · Alexandria, EG
+          </p>
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 animate-fade-down font-outfit tracking-tight leading-tight">
           {"Hi, I'm Mostafa Saleh"}
         </h1>
@@ -65,20 +71,14 @@ export default function Home() {
             </Button>
           </Link>
         </div>
-      </div>
-      <div className="flex-1 flex justify-center items-center animate-fade-left">
-        <div className="relative animate-float">
-          <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full -z-10 animate-pulse" />
-          <Image
-            src="/imgs/home-3.png"
-            alt="Mostafa Saleh"
-            width={500}
-            height={500}
-            className="rounded-3xl object-cover"
-            priority
-          />
         </div>
-      </div>
+      </section>
+      <section className="px-6 lg:px-12">
+        <SystemFlow />
+      </section>
+      <section className="px-6 lg:px-12">
+        <AboutSection />
+      </section>
     </div>
   );
 }
