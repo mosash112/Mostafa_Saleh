@@ -1,6 +1,27 @@
 [
   {
     "category": "full-stack",
+    "name": "Online Examination Platform with Admin Dashboard",
+    "description": "Full-stack online exam platform with an Arabic (RTL) interface. Candidates take timed multiple-choice exams; papers are issued and graded server-side. Admins configure exams, manage a 1,400+ question bank with Excel/ZIP import and export, and manage users. Client project with live users during seasonal assessment periods.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL"
+    ],
+    "link": "https://supervision-test-client.vercel.app",
+    "github": "",
+    "images": [
+      "/imgs/full-stack/supervision/dashboard.jpg",
+      "/imgs/full-stack/supervision/exam.jpg",
+      "/imgs/full-stack/supervision/results.jpg"
+    ],
+    "visibility": true
+  },
+  {
+    "category": "full-stack",
     "name": "Miim - Handmade E-Commerce Platform",
     "description": "Developed a specialized marketplace for handmade products, focusing on performance and SEO through SSR.",
     "stack": [
@@ -51,27 +72,6 @@
     "visibility": true
   },
   {
-    "category": "full-stack",
-    "name": "Online Examination Platform with Admin Dashboard",
-    "description": "Full-stack online exam platform with an Arabic (RTL) interface. Candidates take timed multiple-choice exams; papers are issued and graded server-side. Admins configure exams, manage a 1,400+ question bank with Excel/ZIP import and export, and manage users.",
-    "stack": [
-      "React",
-      "TypeScript",
-      "Node.js",
-      "Express",
-      "Prisma",
-      "PostgreSQL"
-    ],
-    "link": "https://supervision-test-client.vercel.app",
-    "github": "",
-    "images": [
-      "/imgs/full-stack/supervision/dashboard.jpg",
-      "/imgs/full-stack/supervision/exam.jpg",
-      "/imgs/full-stack/supervision/results.jpg"
-    ],
-    "visibility": true
-  },
-  {
     "category": "react",
     "name": "My E-Commerce website",
     "description": "A React front-end e-commerce website",
@@ -111,7 +111,7 @@
   {
     "category": "flutter",
     "name": "MyWerd",
-    "description": "An Android application designed for a daily Quran werd (reading schedule). It unlocks 2 pages per day and allows users to set custom Khatema start/end points and Ramadan dates. (Work in Progress)",
+    "description": "An Android application designed for a daily Quran werd (reading schedule). It unlocks 2 pages per day and allows users to set custom Khatema start/end points and Ramadan dates. In progress: preparing the Play Store release and applying user feedback.",
     "stack": [
       "Flutter",
       "Dart",

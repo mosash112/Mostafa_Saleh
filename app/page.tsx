@@ -2,7 +2,6 @@ import TitleRotator from "@/components/MyTitles";
 import { Button } from "@/components/ui/button";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faFacebookF,
   faGithub,
   faLinkedinIn,
 } from "@fortawesome/free-brands-svg-icons";
@@ -20,11 +19,11 @@ export default function Home() {
           <TitleRotator />
         </div>
         <p className="text-base md:text-lg mt-4 mb-8 font-medium animate-fade-up !leading-[1.8] text-foreground/80">
-          Dedicated software engineer with experience in developing
-          high-quality applications and solutions. Adept at all phases of the
-          development lifecycle from requirements analysis and design to
-          implementation, testing, and deployment. Passionate about learning new
-          technologies and tools to improve efficiency and productivity.
+          Full-stack developer with 2+ years building web applications on two
+          stacks: JavaScript/TypeScript (React, Next.js, NestJS) and .NET 9
+          (Blazor, Entity Framework Core, SignalR). Experience with enterprise
+          financial workflows, scalable REST APIs and real-time features. I also
+          build personal projects end to end, from database to deployment.
         </p>
         <p className="mb-4 font-bold animate-fade-up text-primary uppercase tracking-widest text-sm">Want to hire me?</p>
         <div className="flex flex-col sm:flex-row gap-4 animate-fade-up">
@@ -63,14 +62,6 @@ export default function Home() {
               className="w-12 h-12 p-0 border-2 border-border/50 rounded-full hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all"
             >
               <FontAwesomeIcon icon={faLinkedinIn} className="w-6 h-6" />
-            </Button>
-          </Link>
-          <Link href="https://www.facebook.com/mostafa.saleh.2000/">
-            <Button
-              variant={"outline"}
-              className="w-12 h-12 p-0 border-2 border-border/50 rounded-full hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all"
-            >
-              <FontAwesomeIcon icon={faFacebookF} className="w-5 h-5" />
             </Button>
           </Link>
         </div>
