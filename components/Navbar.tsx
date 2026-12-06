@@ -133,7 +133,24 @@ export function Navbar() {
                     asChild
                     className="focus:bg-primary focus:text-primary-foreground font-medium"
                   >
-                    <a href={`#${l.id}`}>{l.label}</a>
+                    <a
+                      href={`#${l.id}`}
+                      onClick={(e) => {
+                        // The open menu locks scrolling and the browser's own anchor
+                        // jump gets lost, so scroll once the menu has closed.
+                        e.preventDefault();
+                        history.pushState(null, "", `#${l.id}`);
+                        setTimeout(
+                          () =>
+                            document
+                              .getElementById(l.id)
+                              ?.scrollIntoView({ behavior: "smooth" }),
+                          120
+                        );
+                      }}
+                    >
+                      {l.label}
+                    </a>
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
