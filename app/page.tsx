@@ -56,7 +56,7 @@ export default function Home() {
               <FontAwesomeIcon icon={faGithub} className="w-6 h-6" />
             </Button>
           </Link>
-          <Link href="https://www.linkedin.com/in/mostafa-saleh-832271213/">
+          <Link href="https://www.linkedin.com/in/mostafa-saleh-dev">
             <Button
               variant={"outline"}
               className="w-12 h-12 p-0 border-2 border-border/50 rounded-full hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all"
