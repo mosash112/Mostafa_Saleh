@@ -17,7 +17,7 @@ GREEN = (34, 197, 94)
 NAME = "Mostafa Saleh"
 ROLE = "Full-Stack Developer"
 TAGLINE = "One engineer, the whole stack: database to deployment."
-LOCATION = "ALEXANDRIA, EGYPT"
+LOCATION = "PORTFOLIO"
 CHIPS = ["React", "Next.js", "NestJS", ".NET 9", "PostgreSQL"]
 
 FONTS = "C:/Windows/Fonts/"

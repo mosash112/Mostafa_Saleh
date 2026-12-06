@@ -16,7 +16,7 @@ export default function Home() {
         <div className="grid-bg absolute inset-0 pointer-events-none" aria-hidden />
         <div className="relative max-w-5xl mx-auto flex flex-col items-center lg:items-start text-center lg:text-left">
           <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-foreground/70 border border-border/60 bg-card/50 rounded-full px-3 py-1 mb-6 animate-fade-down">
-            <span className="status-led" aria-hidden /> available for new roles · Alexandria, EG
+            <span className="status-led" aria-hidden /> available for new roles
           </p>
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 animate-fade-down font-outfit tracking-tight leading-tight">
           {"Hi, I'm Mostafa Saleh"}

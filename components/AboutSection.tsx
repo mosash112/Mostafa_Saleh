@@ -3,7 +3,7 @@ import Image from "next/image";
 const facts = [
   { k: "Experience", v: "2+ years" },
   { k: "Stacks", v: "JS/TS + .NET" },
-  { k: "Based in", v: "Alexandria, EG" },
+  { k: "Interests", v: "AI · Robotics" },
 ];
 
 export function AboutSection() {

@@ -1,7 +1,7 @@
 import SendEmailForm from "@/components/forms/sendEmailForm";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faLinkedinIn } from "@fortawesome/free-brands-svg-icons";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 
 const details = [
   {
@@ -15,12 +15,6 @@ const details = [
     label: "phone",
     value: "+20 100 051 8165",
     href: "tel:+201000518165",
-  },
-  {
-    icon: MapPin,
-    label: "location",
-    value: "Alexandria, Egypt",
-    href: undefined,
   },
 ];
 

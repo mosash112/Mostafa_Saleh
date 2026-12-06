@@ -26,8 +26,6 @@ export const metadata: Metadata = {
     ".NET",
     "Blazor",
     "Flutter",
-    "Alexandria",
-    "Egypt",
   ],
   alternates: { canonical: "/" },
   ...rootShare,

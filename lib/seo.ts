@@ -4,7 +4,7 @@ export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://mostafa-saleh.vercel.app";
 
 export const siteDescription =
-  "Full-stack developer with 2+ years building web applications with React, Next.js, NestJS and .NET 9 (Blazor, EF Core, SignalR). Based in Alexandria, Egypt.";
+  "Full-stack developer with 2+ years building web applications with React, Next.js, NestJS and .NET 9 (Blazor, EF Core, SignalR).";
 
 const shareImage = {
   url: "/share-image.png",
