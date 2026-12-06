@@ -1,14 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { Button } from "./ui/button";
 
 const links = [
@@ -23,6 +17,25 @@ export function Navbar() {
   const [mounted, setMounted] = useState(false);
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  // Close the mobile menu on outside click or Escape.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onDown = (e: MouseEvent | TouchEvent) => {
+      if (!menuRef.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("touchstart", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("touchstart", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -118,43 +131,31 @@ export function Navbar() {
             <FontAwesomeIcon icon={isDarkMode ? faSun : faMoon} size="lg" />
           </Button>
 
-          <div className="md:hidden">
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                aria-label="Open menu"
-                className="h-10 w-10 flex items-center justify-center rounded-md hover:bg-accent"
-              >
-                <FontAwesomeIcon icon={faBars} />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48 glass-card border-border/50">
+          <div className="md:hidden relative" ref={menuRef}>
+            <button
+              type="button"
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((o) => !o)}
+              className="h-10 w-10 flex items-center justify-center rounded-md hover:bg-accent"
+            >
+              <FontAwesomeIcon icon={faBars} />
+            </button>
+            {menuOpen && (
+              <ul className="absolute right-0 top-12 w-48 p-1 rounded-md border border-border/50 glass-card shadow-lg">
                 {links.map((l) => (
-                  <DropdownMenuItem
-                    key={l.id}
-                    asChild
-                    className="focus:bg-primary focus:text-primary-foreground font-medium"
-                  >
+                  <li key={l.id}>
                     <a
                       href={`#${l.id}`}
-                      onClick={(e) => {
-                        // The open menu locks scrolling and the browser's own anchor
-                        // jump gets lost, so scroll once the menu has closed.
-                        e.preventDefault();
-                        history.pushState(null, "", `#${l.id}`);
-                        setTimeout(
-                          () =>
-                            document
-                              .getElementById(l.id)
-                              ?.scrollIntoView({ behavior: "smooth" }),
-                          120
-                        );
-                      }}
+                      onClick={() => setMenuOpen(false)}
+                      className="block px-3 py-2 rounded-sm text-sm font-medium hover:bg-primary hover:text-primary-foreground"
                     >
                       {l.label}
                     </a>
-                  </DropdownMenuItem>
+                  </li>
                 ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+              </ul>
+            )}
           </div>
         </div>
       </div>
