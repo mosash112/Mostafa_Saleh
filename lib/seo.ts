@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://mostafa-saleh.vercel.app";
 
@@ -12,31 +10,6 @@ const shareImage = {
   height: 630,
   alt: "Mostafa Saleh, Full-Stack Developer",
 };
-
-/** Metadata for a sub page. Repeats openGraph/twitter because a page-level
- *  openGraph object replaces the parent's one entirely. */
-export function pageMeta(title: string, description: string, path: string): Metadata {
-  const full = `${title} | Mostafa Saleh`;
-  return {
-    title,
-    description,
-    alternates: { canonical: path },
-    openGraph: {
-      type: "website",
-      url: path,
-      siteName: "Mostafa Saleh",
-      title: full,
-      description,
-      images: [shareImage],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: full,
-      description,
-      images: [shareImage.url],
-    },
-  };
-}
 
 export const rootShare = {
   openGraph: {

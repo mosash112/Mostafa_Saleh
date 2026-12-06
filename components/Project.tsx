@@ -71,7 +71,7 @@ export function Project({
 
   return (
     <Card
-      className="project hud mb-8 glass-card rounded-2xl"
+      className="project hud mb-8 glass-card rounded-2xl transition-[transform,box-shadow] duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg"
     >
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
         <DialogContent className="max-w-7xl w-full bg-trans border-none shadow-none flex justify-center items-center p-0 [&>button]:hidden">

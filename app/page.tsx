@@ -6,13 +6,26 @@ import {
   faLinkedinIn,
 } from "@fortawesome/free-brands-svg-icons";
 import Link from "next/link";
+import fs from "fs";
+import path from "path";
+import { Reveal } from "@/components/Reveal";
 import { SystemFlow } from "@/components/SystemFlow";
 import { AboutSection } from "@/components/AboutSection";
+import { ProjectsSection } from "@/components/ProjectsSection";
+import { ContactSection } from "@/components/ContactSection";
+import type { ProjectType } from "@/components/Project";
+
+function getProjects(): ProjectType[] {
+  const filePath = path.join(process.cwd(), "public", "projects.json");
+  const projects: ProjectType[] = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+  return projects.filter((p) => p.visibility === true);
+}
 
 export default function Home() {
+  const projects = getProjects();
   return (
     <div className="w-full flex flex-col gap-24 pb-24 overflow-hidden">
-      <section className="relative px-6 lg:px-12 pt-10 lg:pt-16">
+      <section id="home" className="relative px-6 lg:px-12 pt-10 lg:pt-16">
         <div className="grid-bg absolute inset-0 pointer-events-none" aria-hidden />
         <div className="relative max-w-5xl mx-auto flex flex-col items-center lg:items-start text-center lg:text-left">
           <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-foreground/70 border border-border/60 bg-card/50 rounded-full px-3 py-1 mb-6 animate-fade-down">
@@ -44,14 +57,14 @@ export default function Home() {
               Get my CV
             </Button>
           </a>
-          <Link href="/contact" className="w-full sm:w-auto">
+          <a href="#contact" className="w-full sm:w-auto">
             <Button
               variant={"outline"}
               className="w-full px-8 h-12 text-lg font-bold border-2 border-foreground hover:bg-foreground hover:text-background transition-all"
             >
               {"Let's Talk"}
             </Button>
-          </Link>
+          </a>
         </div>
         <div className="flex gap-4 mt-8 animate-fade-up">
           <Link href="https://github.com/mosash112">
@@ -74,11 +87,34 @@ export default function Home() {
         </div>
       </section>
       <section className="px-6 lg:px-12">
-        <SystemFlow />
+        <Reveal>
+          <SystemFlow />
+        </Reveal>
       </section>
       <section className="px-6 lg:px-12">
-        <AboutSection />
+        <Reveal>
+          <ProjectsSection
+            fullStack={projects.filter((p) => p.category === "full-stack")}
+            flutter={projects.filter((p) => p.category === "flutter")}
+          />
+        </Reveal>
       </section>
+      <section className="px-6 lg:px-12">
+        <Reveal>
+          <AboutSection />
+        </Reveal>
+      </section>
+      <section className="px-6 lg:px-12">
+        <Reveal>
+          <ContactSection />
+        </Reveal>
+      </section>
+      <footer className="px-6 lg:px-12">
+        <div className="max-w-5xl mx-auto border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-xs text-foreground/50">
+          <span>{`© ${new Date().getFullYear()} Mostafa Saleh`}</span>
+          <span>Built with Next.js, TypeScript and Tailwind</span>
+        </div>
+      </footer>
     </div>
   );
 }

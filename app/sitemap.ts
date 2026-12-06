@@ -1,11 +1,7 @@
 import type { MetadataRoute } from "next";
-
 import { siteUrl } from "@/lib/seo";
 
+// Single-page site: one URL. Sections are reached with #anchors.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/work/full-stack", "/work/flutter", "/contact"];
-  return routes.map((route) => ({
-    url: `${siteUrl}${route}`,
-    lastModified: new Date(),
-  }));
+  return [{ url: siteUrl, lastModified: new Date() }];
 }
