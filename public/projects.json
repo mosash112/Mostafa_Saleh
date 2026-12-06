@@ -72,25 +72,6 @@
     "visibility": true
   },
   {
-    "category": "react",
-    "name": "My E-Commerce website",
-    "description": "A React front-end e-commerce website",
-    "stack": [
-      "React",
-      "CSS",
-      "Vite"
-    ],
-    "link": "https://my-ecommerce-xn89.onrender.com",
-    "github": "https://github.com/mosash112/E-Commerance.git",
-    "images": [
-      "/imgs/frontend/e-commerce1.png",
-      "/imgs/frontend/e-commerce2.png",
-      "/imgs/frontend/e-commerce3.png",
-      "/imgs/frontend/e-commerce4.png"
-    ],
-    "visibility": false
-  },
-  {
     "category": "flutter",
     "name": "Karateka",
     "description": "An educational ﬂutter android app about karate",
@@ -128,29 +109,5 @@
       "/imgs/flutter/MyWerd/document_viewer.jpeg"
     ],
     "visibility": true
-  },
-  {
-    "category": "wordpress",
-    "name": "Habibi resturant website",
-    "description": "An Egyptian resturant website in Poland",
-    "stack": [
-      "WordPress",
-      "Elementor"
-    ],
-    "link": "https://habibi-egyptischespecialiteiten.nl/",
-    "github": "",
-    "images": [
-      "/imgs/wordpress/LandingPage1.png",
-      "/imgs/wordpress/LandingPage2.png",
-      "/imgs/wordpress/LandingPage3.png",
-      "/imgs/wordpress/LandingPage4.png",
-      "/imgs/wordpress/Menu1.png",
-      "/imgs/wordpress/Menu2.png",
-      "/imgs/wordpress/Menu3.png",
-      "/imgs/wordpress/Reservation.png",
-      "/imgs/wordpress/About.png",
-      "/imgs/wordpress/Footer.png"
-    ],
-    "visibility": false
   }
 ]
