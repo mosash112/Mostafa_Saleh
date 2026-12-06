@@ -22,6 +22,7 @@ import * as React from "react";
 import Autoplay from "embla-carousel-autoplay";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
+import { ExternalLink } from "lucide-react";
 import Image from "next/image";
 
 export type ProjectType = {
@@ -33,17 +34,19 @@ export type ProjectType = {
   github: string;
   images: string[];
   visibility: boolean;
+  status?: "live" | "in-progress";
 };
 
 export function Project({
+  index = 0,
   name,
   description,
   stack,
   link,
   github,
   images,
-  visibility,
-}: ProjectType) {
+  status,
+}: ProjectType & { index?: number }) {
   const plugin = React.useRef(
     Autoplay({ delay: 2000, stopOnInteraction: true })
   );
@@ -68,7 +71,7 @@ export function Project({
 
   return (
     <Card
-      className={`project mb-12 m-3 border-none glass-card overflow-hidden rounded-3xl group`}
+      className="project hud mb-8 glass-card rounded-2xl"
     >
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
         <DialogContent className="max-w-7xl w-full bg-trans border-none shadow-none flex justify-center items-center p-0 [&>button]:hidden">
@@ -101,14 +104,30 @@ export function Project({
         </DialogContent>
       </Dialog>
       <CardHeader className="pb-2">
-        <CardTitle className="text-3xl font-outfit font-extrabold tracking-tight group-hover:text-primary transition-colors">{name}</CardTitle>
-        <CardDescription className="text-foreground text-base">
+        <div className="flex items-center justify-between gap-3 mb-1 font-mono text-[11px] uppercase tracking-[0.2em]">
+          <span className="text-primary">
+            {`// project ${String(index + 1).padStart(2, "0")}`}
+          </span>
+          {status && (
+            <span className="inline-flex items-center gap-2 text-foreground/70 border border-border/60 bg-card/50 rounded-full px-3 py-1">
+              <span
+                className={`w-2 h-2 rounded-full ${
+                  status === "live" ? "bg-green-500" : "bg-amber-400"
+                }`}
+                aria-hidden
+              />
+              {status === "live" ? "Live" : "In progress"}
+            </span>
+          )}
+        </div>
+        <CardTitle className="text-2xl md:text-3xl font-outfit font-extrabold tracking-tight">{name}</CardTitle>
+        <CardDescription className="text-foreground/80 text-base leading-relaxed">
           {description}
         </CardDescription>
         {stack && stack.length > 0 && (
           <div className="flex flex-wrap gap-2 mt-3">
             {stack.map((tech, i) => (
-              <span key={i} className="px-3 py-1 bg-primary text-primary-foreground text-[10px] uppercase tracking-wider font-bold rounded-full shadow-lg shadow-primary/20">
+              <span key={i} className="px-3 py-1 bg-primary/10 text-primary border border-primary/30 text-[10px] uppercase tracking-wider font-bold rounded-full">
                 {tech}
               </span>
             ))}
@@ -138,7 +157,7 @@ export function Project({
                     <Image
                       src={images[index]}
                       alt="project images"
-                      className="rounded-lg cursor-pointer hover:opacity-80 transition-opacity w-full h-[280px] object-contain bg-muted/40"
+                      className="rounded-xl border border-border/60 cursor-pointer hover:opacity-80 transition-opacity w-full h-[280px] object-contain bg-muted/40"
                       onClick={() => {
                         setLightboxIndex(index);
                         setLightboxOpen(true);
@@ -156,20 +175,29 @@ export function Project({
         ) : null}
       </CardContent>
       <CardFooter className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-        <div className="flex gap-6">
+        <div className="flex flex-wrap items-center gap-3">
           {link ? (
-            <a href={link} target="_blank" rel="noopener noreferrer" className="text-primary font-bold hover:underline">
-              View Project
+            <a href={link} target="_blank" rel="noopener noreferrer">
+              <span className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-primary text-primary-foreground text-sm font-bold hover:scale-105 transition-transform">
+                View Project <ExternalLink className="w-4 h-4" />
+              </span>
             </a>
           ) : null}
           {github ? (
-            <a href={github} target="_blank" rel="noopener noreferrer" className="text-foreground/70 hover:text-foreground transition-colors font-medium flex items-center gap-2">
-              <FontAwesomeIcon icon={faGithub} /> Github
+            <a href={github} target="_blank" rel="noopener noreferrer">
+              <span className="inline-flex items-center gap-2 h-10 px-5 rounded-full border-2 border-border/60 text-sm font-medium hover:border-primary hover:text-primary transition-colors">
+                <FontAwesomeIcon icon={faGithub} /> Github
+              </span>
             </a>
           ) : null}
+          {!link && !github ? (
+            <span className="font-mono text-xs text-foreground/50">
+              {"// demo coming soon"}
+            </span>
+          ) : null}
         </div>
-        <div className="px-3 py-1 bg-muted/50 rounded-full text-xs font-medium text-foreground/60 border border-border/50">
-          Slide {current} of {count}
+        <div className="font-mono text-xs text-foreground/60 border border-border/60 bg-card/50 rounded-full px-3 py-1">
+          {String(current).padStart(2, "0")} / {String(count).padStart(2, "0")}
         </div>
       </CardFooter>
     </Card>

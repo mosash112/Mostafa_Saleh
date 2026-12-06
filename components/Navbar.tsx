@@ -25,13 +25,14 @@ import { Button } from "./ui/button";
 import { useEffect, useState } from "react";
 
 export function Navbar() {
-  const [isDarkMode, setIsDarkMode] = useState(
-    () =>
-      (typeof window !== "undefined" &&
-        localStorage.getItem("theme") === "dark") ||
-      false
-  );
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
+  // Read the saved theme after hydration so server and client markup match.
+  useEffect(() => {
+    setIsDarkMode(localStorage.getItem("theme") === "dark");
+    setMounted(true);
+  }, []);
 
   const toggleTheme = () => {
     const newMode = !isDarkMode;
@@ -40,12 +41,13 @@ export function Navbar() {
   };
 
   useEffect(() => {
+    if (!mounted) return;
     if (isDarkMode) {
       document.documentElement.classList.add("dark");
     } else {
       document.documentElement.classList.remove("dark");
     }
-  }, [isDarkMode]);
+  }, [isDarkMode, mounted]);
 
   return (
     <div className="w-full bg-background/95 backdrop-blur-md z-[100] sticky top-0 border-b border-border/40 shadow-sm">

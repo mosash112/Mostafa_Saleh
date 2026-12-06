@@ -2,10 +2,14 @@
   {
     "category": "full-stack",
     "name": "Online Examination Platform with Admin Dashboard",
-    "description": "Full-stack online exam platform with an Arabic (RTL) interface. Candidates take timed multiple-choice exams; papers are issued and graded server-side. Admins configure exams, manage a 1,400+ question bank with Excel/ZIP import and export, and manage users. Client project with live users during seasonal assessment periods.",
+    "description": "A full-stack online examination platform built for a supervisors' assessment programme: candidates sit a timed, randomised multiple-choice exam on their phones, and administrators run the whole process (question bank, candidates, rules, audit trail) from a dashboard. The interface is Arabic (right-to-left) and phone-first. It runs in production as a separately deployed React front end and Node.js API on a managed PostgreSQL database.",
     "stack": [
       "React",
       "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Redux Toolkit",
+      "TanStack Query",
       "Node.js",
       "Express",
       "Prisma",
@@ -18,7 +22,8 @@
       "/imgs/full-stack/supervision/exam.jpg",
       "/imgs/full-stack/supervision/results.jpg"
     ],
-    "visibility": true
+    "visibility": true,
+    "status": "live"
   },
   {
     "category": "full-stack",
@@ -37,7 +42,8 @@
       "/imgs/full-stack/miim/store_page.png",
       "/imgs/full-stack/miim/get_in_touch.png"
     ],
-    "visibility": true
+    "visibility": true,
+    "status": "in-progress"
   },
   {
     "category": "full-stack",
@@ -69,12 +75,13 @@
       "/imgs/full-stack/lms/16_student_exams.png",
       "/imgs/full-stack/lms/17_student_profile.png"
     ],
-    "visibility": true
+    "visibility": true,
+    "status": "in-progress"
   },
   {
     "category": "flutter",
     "name": "Karateka",
-    "description": "An educational ﬂutter android app about karate",
+    "description": "An educational flutter android app about karate",
     "stack": [
       "Flutter",
       "Dart",
@@ -87,7 +94,8 @@
       "/imgs/flutter/karateka2.jpg",
       "/imgs/flutter/karateka3.jpg"
     ],
-    "visibility": true
+    "visibility": true,
+    "status": "live"
   },
   {
     "category": "flutter",
@@ -108,6 +116,7 @@
       "/imgs/flutter/MyWerd/splash_screen.jpeg",
       "/imgs/flutter/MyWerd/document_viewer.jpeg"
     ],
-    "visibility": true
+    "visibility": true,
+    "status": "in-progress"
   }
 ]
