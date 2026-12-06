@@ -123,13 +123,22 @@
 
 /* ---- Portfolio redesign: system / HUD theme ---- */
 @layer components {
+  /* fixed backdrop: glow orbs, node dots, major grid (every 4 cells), minor grid */
   .grid-bg {
     background-image:
-      linear-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--border) / 0.5) 1px, transparent 1px);
-    background-size: 44px 44px;
-    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
-    mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+      radial-gradient(ellipse 45% 40% at 88% 12%, hsl(var(--primary) / 0.16), transparent 70%),
+      radial-gradient(ellipse 40% 45% at 8% 85%, hsl(var(--primary) / 0.12), transparent 70%),
+      radial-gradient(circle, hsl(var(--primary) / 0.45) 2px, transparent 2.5px),
+      linear-gradient(hsl(var(--primary) / 0.14) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.14) 1px, transparent 1px),
+      linear-gradient(hsl(var(--primary) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.06) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 176px 176px, 176px 176px, 176px 176px,
+      44px 44px, 44px 44px;
+    background-position: 0 0, 0 0, -88px -88px, 0 0, 0 0, 0 0, 0 0;
+    background-repeat: no-repeat, no-repeat, repeat, repeat, repeat, repeat, repeat;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 35%, rgba(0,0,0,0.5) 100%);
+    mask-image: radial-gradient(ellipse at 50% 30%, black 35%, rgba(0,0,0,0.5) 100%);
   }
 
   /* corner brackets, like a robot HUD / targeting frame */

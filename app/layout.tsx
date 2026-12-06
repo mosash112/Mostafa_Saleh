@@ -35,7 +35,8 @@ export default function RootLayout({ children, }: Readonly<{ children: React.Rea
   return (
     <html lang="en">
       <body className={`${inter.variable} ${outfit.variable} font-inter`}>
-        <main className="min-h-dvh w-full max-w-[100vw] bg-background flex flex-col premium-gradient overflow-x-clip">
+        <main className="min-h-dvh w-full max-w-[100vw] bg-background flex flex-col premium-gradient overflow-x-clip isolate">
+          <div className="grid-bg fixed inset-0 -z-10 pointer-events-none" aria-hidden />
           <Navbar />
           {children}
         </main>
