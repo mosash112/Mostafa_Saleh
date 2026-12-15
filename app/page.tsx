@@ -66,7 +66,7 @@ export default function Home() {
           </a>
         </div>
         <div className="flex gap-4 mt-8 animate-fade-up">
-          <Link href="https://github.com/mosash112">
+          <Link href="https://github.com/mosash112" target="_blank" rel="noopener noreferrer">
             <Button
               variant={"outline"}
               className="w-12 h-12 p-0 border-2 border-border/50 rounded-full hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all"
@@ -74,7 +74,7 @@ export default function Home() {
               <FontAwesomeIcon icon={faGithub} className="w-6 h-6" />
             </Button>
           </Link>
-          <Link href="https://www.linkedin.com/in/mostafa-saleh-dev">
+          <Link href="https://www.linkedin.com/in/mostafa-saleh-dev" target="_blank" rel="noopener noreferrer">
             <Button
               variant={"outline"}
               className="w-12 h-12 p-0 border-2 border-border/50 rounded-full hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all"

@@ -76,6 +76,8 @@ export function ContactSection() {
             </span>
             <a
               href="https://github.com/mosash112"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="GitHub"
               className="w-11 h-11 rounded-full border-2 border-border/60 flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all"
             >
@@ -83,6 +85,8 @@ export function ContactSection() {
             </a>
             <a
               href="https://www.linkedin.com/in/mostafa-saleh-dev"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="LinkedIn"
               className="w-11 h-11 rounded-full border-2 border-border/60 flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all"
             >
