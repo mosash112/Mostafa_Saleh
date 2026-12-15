@@ -23,18 +23,24 @@
       "/imgs/full-stack/supervision/results.jpg"
     ],
     "visibility": true,
-    "status": "live"
+    "status": "live",
+    "highlights": [
+      "Replaced paper-based exams for a client, with live users during each assessment period",
+      "Managing a 1,400+ question bank with Excel/ZIP import and export",
+      "Randomised papers drawn by difficulty and category, issued and graded server-side",
+      "105 automated tests (79 backend, 26 frontend) running in CI"
+    ]
   },
   {
     "category": "full-stack",
     "name": "Miim - Handmade E-Commerce Platform",
-    "description": "Developed a specialized marketplace for handmade products, focusing on performance and SEO through SSR.",
+    "description": "A live marketplace for handmade products, built with Next.js and a NestJS API for performance and SEO through server-side rendering. Customers get an order progress timeline; the admin can customise the product page. Storefront on Vercel, API on Render, database on Supabase.",
     "stack": [
       "Next.js",
       "NestJS",
       "TypeScript"
     ],
-    "link": "",
+    "link": "https://miimhandmadecreations.vercel.app",
     "github": "",
     "images": [
       "/imgs/full-stack/miim/hero_section.png",
@@ -43,7 +49,12 @@
       "/imgs/full-stack/miim/get_in_touch.png"
     ],
     "visibility": true,
-    "status": "in-progress"
+    "status": "live",
+    "highlights": [
+      "Server-side rendering and cached pages for SEO and fast loads",
+      "344 automated tests (270 backend, 74 frontend) that led to fixes for order lookup by reference, an unguarded admin endpoint and customer data exposed in order responses",
+      "Order progress timeline, sold-out and made-to-order states, reminder emails for unpaid orders"
+    ]
   },
   {
     "category": "full-stack",
@@ -81,7 +92,7 @@
   {
     "category": "flutter",
     "name": "Karateka",
-    "description": "An educational flutter android app about karate",
+    "description": "An educational Flutter Android app about karate",
     "stack": [
       "Flutter",
       "Dart",

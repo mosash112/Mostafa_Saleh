@@ -19,7 +19,8 @@ export function ProjectsSection({ fullStack, flutter }: Props) {
   const current = tabs.find((t) => t.id === active) ?? tabs[0];
   const [showAll, setShowAll] = React.useState(false);
   const total = fullStack.length + flutter.length;
-  const featured = fullStack.slice(0, FEATURED_COUNT);
+  // Featured: full-stack projects that have a live demo (the rest sit in "Show all").
+  const featured = fullStack.filter((p) => p.link).slice(0, FEATURED_COUNT);
   const collapsed = !showAll && total > FEATURED_COUNT;
   const visible = collapsed ? featured : current.items;
 

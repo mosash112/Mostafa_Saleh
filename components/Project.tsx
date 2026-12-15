@@ -35,6 +35,7 @@ export type ProjectType = {
   images: string[];
   visibility: boolean;
   status?: "live" | "in-progress";
+  highlights?: string[];
 };
 
 export function Project({
@@ -46,6 +47,7 @@ export function Project({
   github,
   images,
   status,
+  highlights,
 }: ProjectType & { index?: number }) {
   const plugin = React.useRef(
     Autoplay({ delay: 2000, stopOnInteraction: true })
@@ -124,6 +126,18 @@ export function Project({
         <CardDescription className="text-foreground/80 text-base leading-relaxed">
           {description}
         </CardDescription>
+        {highlights && highlights.length > 0 && (
+          <ul className="mt-3 space-y-1.5 text-sm text-foreground/80">
+            {highlights.map((h, i) => (
+              <li key={i} className="flex gap-2">
+                <span className="text-primary font-mono shrink-0" aria-hidden>
+                  {">"}
+                </span>
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+        )}
         {stack && stack.length > 0 && (
           <div className="flex flex-wrap gap-2 mt-3">
             {stack.map((tech, i) => (
